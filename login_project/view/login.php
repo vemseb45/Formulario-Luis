@@ -1,23 +1,29 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Iniciar Sesion</title>
+    <title>Iniciar Sesión</title>
 </head>
 <body>
-    <h1>Iniciar Sesion</h1>
-    <form action="index.php" method="POST">
-        <input type="hidden" name="action" value="login">
-        <label for="username">Usuario: </label>
-        <input type="text" name="username" id="username" required>
-        <br>
-        <label for="password">Contraseña: </label>
-        <input type="password" name="password" id="password" required>
-        <br>
-        <button type="submit">Iniciar Sesión</button>
-    </form>
 
-    <hr>
-    <a href="view/register.php">Registrese</a>
+<h1>Iniciar Sesión</h1>
+
+<form action="index.php" method="POST">
+    <input type="hidden" name="action" value="login">
+
+    <label>Usuario:</label>
+    <input type="text" name="username" required>
+    <br><br>
+
+    <label>Contraseña:</label>
+    <input type="password" name="password" required>
+    <br><br>
+
+    <button type="submit">Iniciar Sesión</button>
+</form>
+
+<hr>
+<a href="view/register.php">Registrarse</a>
+
 </body>
 </html>

@@ -1,39 +1,41 @@
 <?php
-//model/Usuario.php
+// model/Usuario.php
+
 require_once "config/Conexion.php";
+
 class Usuario {
     private $db;
-    
-    public function __construct()
-    {
+
+    public function __construct() {
         $this->db = (new Conexion())->conn;
     }
 
     public function login($username, $password) {
-    $query = "SELECT * FROM usuarios WHERE username = :username"; // Busca al u
-    $stmt = $this->db->prepare($query);
-    $stmt->bindParam(":username", $username);
-    $stmt->execute();
+        $query = "SELECT * FROM usuarios WHERE username = :username";
+        $stmt = $this->db->prepare($query);
+        $stmt->bindParam(":username", $username);
+        $stmt->execute();
 
-    $user = $stmt->fetch(PDO :: FETCH_ASSOC); // Obtiene los datos del usuario
+        $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
-    // Verifica si el usuario existe y la contraseña es válida
-    if ($user && password_verify($password, $user['password'])) {
-        return $user; // Usuario autenticado
+        if ($user && password_verify($password, $user['password'])) {
+            return $user;
+        }
 
-}
+        return false;
     }
+
     public function registrar($username, $password) {
-    $hash = password_hash($password, PASSWORD_BCRYPT); // Encripta la contraseña
-    $query = "INSERT INTO usuarios (username, password) VALUES (:username, :password)";
-    $stmt = $this->db->prepare($query);
-    $stmt->bindParam(":username", $username);
-    $stmt->bindParam(":password", $hash);
-    return $stmt->execute(); // Inserta en la base de datos
+        $hash = password_hash($password, PASSWORD_BCRYPT);
 
+        $query = "INSERT INTO usuarios (username, password) 
+                  VALUES (:username, :password)";
 
+        $stmt = $this->db->prepare($query);
+        $stmt->bindParam(":username", $username);
+        $stmt->bindParam(":password", $hash);
+
+        return $stmt->execute();
     }
-
 }
-
 ?>

@@ -1,55 +1,58 @@
 <?php
+
 require_once "controller/UsuarioController.php";
 
 session_start();
 $controller = new UsuarioController();
 
+
+// ================= PROCESAR POST =================
 if ($_SERVER["REQUEST_METHOD"] == "POST" && isset($_POST["action"])) {
+
     if ($_POST["action"] == "register") {
         $username = $_POST["username"];
         $password = $_POST["password"];
 
-        // Registrar al usuario
         if ($controller->registrar($username, $password)) {
-            echo "Usuario registrado correctamente.";
+            echo "Usuario registrado correctamente.<br>";
+            echo "<a href='index.php'>Ir al Login</a>";
+            exit();
         } else {
             echo "Error al registrar el usuario.";
-            }
+            exit();
+        }
     }
 
-    if ($_POST["action"] == "login"){
+    if ($_POST["action"] == "login") {
         $username = $_POST["username"];
         $password = $_POST["password"];
 
-        // Intentar iniciar sesión
         $user = $controller->login($username, $password);
 
         if ($user) {
-        // Usuario autenticado, guardamos la sesión y redirigimos
             $_SESSION["user"] = $user;
             header("Location: index.php");
+            exit();
         } else {
-        // Error en la autenticación
             echo "Usuario o contraseña incorrectos.";
+            exit();
         }
     }
 }
 
-// Acción de cierre de sesión
-if (isset($_GET["action"]) && $_GET["action"] == "logout") {
-// Destruir la sesión y redirigir
-session_destroy();
-header("Location: index.php");
 
+// ================= LOGOUT =================
+if (isset($_GET["action"]) && $_GET["action"] == "logout") {
+    session_destroy();
+    header("Location: index.php");
+    exit();
 }
 
-// Mostrar vistas dependiendo del estado de la sesión
+
+// ================= MOSTRAR VISTA =================
 if (isset($_SESSION["user"])) {
-    // Si hay una sesión activa, mostrar el panel principal
     require_once "view/dashboard.php";
 } else {
-    // Si no hay sesión, mostrar la página de inicio de sesión
     require_once "view/login.php";
 }
-
 ?>
